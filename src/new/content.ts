@@ -1,0 +1,124 @@
+// All the words and pictures on /new/. Edit here; the player follows.
+
+export interface Album {
+  id: string;
+  name: string;
+  role: string;
+  year: string;
+  /** What happened there, listed like songs. */
+  tracks: string[];
+  url?: string;
+  art: string;
+  /** Page color while this album is up, and the cover's own color. */
+  page: string;
+  cover: string;
+  dark?: boolean;
+}
+
+export const ALBUMS: Album[] = [
+  {
+    id: 'launchpoint',
+    name: 'Launchpoint',
+    role: 'Where I work now',
+    year: 'Now',
+    tracks: ['Brands post deals', 'Creators make short videos', 'Creators get paid'],
+    url: 'https://launchpointhq.com',
+    art: '/new/crystal-dark.webp',
+    page: '#4545FF',
+    cover: '#4545FF',
+    dark: true,
+  },
+  {
+    id: 'gallium',
+    name: 'Gallium',
+    role: 'Growth lead',
+    year: '2026',
+    tracks: ['First growth hire', '$200K in pipeline', '700K impressions', 'SEO, GEO, and Twitter products', '$4M pre-seed raised'],
+    url: 'https://gallium.ai',
+    art: '/new/3d-gallium.webp',
+    page: '#FAF9F5',
+    cover: '#A2B2E5',
+  },
+  {
+    id: 'stealth',
+    name: 'Stealth',
+    role: 'Founder',
+    year: '',
+    tracks: ['700K impressions', 'Two YC companies', 'Crowd Reply', 'Adobe'],
+    art: '/new/3d-stealth.webp',
+    page: '#232227',
+    cover: '#000000',
+    dark: true,
+  },
+  {
+    id: 'hermes',
+    name: 'Hermes AI',
+    role: 'Founder',
+    year: '2025',
+    tracks: ['Matching engineers with startups', '2M+ impressions', '6K users', 'Two YC companies'],
+    url: 'http://joinhermes.co/',
+    art: '/new/3d-hermes.webp',
+    page: '#ACE3FF',
+    cover: '#FED702',
+  },
+  {
+    id: 'lockd',
+    name: 'Lockd',
+    role: 'Founder',
+    year: '2025',
+    tracks: ['Kalshi for friend groups', '100+ users'],
+    url: 'https://getlockd.app/',
+    art: '/new/3d-lockd.webp',
+    page: '#E2A9F0',
+    cover: '#B1FF81',
+  },
+  {
+    id: 'cluely',
+    name: 'Cluely',
+    role: 'Growth intern',
+    year: '2025',
+    tracks: ['Made funny videos', 'Got a lot of views', 'Learned the attention economy'],
+    art: '/new/3d-cluely.webp',
+    page: '#FFFBC6',
+    cover: '#FB6D26',
+  },
+];
+
+export const PHOTOS = [
+  { src: '/new/whitney.webp', place: 'Mount Whitney, CA', date: 'Aug 2024' },
+  { src: '/new/bigsur.webp', place: 'Big Sur, CA', date: 'Jan 2025' },
+  { src: '/new/halfdome.webp', place: 'Half Dome, Yosemite', date: 'Sept 2023' },
+  { src: '/new/bear.webp', place: 'Wyoming', date: 'June 2024' },
+  { src: '/new/zion.webp', place: 'Zion National Park, UT', date: 'May 2024' },
+  { src: '/new/tetons.webp', place: 'Wyoming', date: 'June 2024' },
+  { src: '/new/hawaii.webp', place: 'Black Sand Beach, HI', date: 'Dec 2023' },
+  { src: '/new/newyork.webp', place: 'New York City', date: 'July 2024' },
+];
+
+export const BOOKS = [
+  { title: 'The Alchemist', author: 'Paulo Coelho', src: '/new/alchemist.webp', spine: '#C4200F' },
+  { title: 'The Sympathizer', author: 'Viet Thanh Nguyen', src: '/new/sympathizer.webp', spine: '#C02426' },
+  { title: 'East of Eden', author: 'John Steinbeck', src: '/new/eden.webp', spine: '#5C625C' },
+];
+
+export const ESSAYS = [
+  {
+    title: 'The Rise of the Content Engineer',
+    where: 'Gallium, April 2026',
+    url: 'https://gallium.ai/blog/rise-of-the-content-engineer',
+  },
+];
+
+export const EMAIL = 'aidan.nt76@gmail.com';
+export const RESUME = '/assets/AidanNguyen_Tran_Resume (2).pdf';
+
+export const LINKS = [
+  { title: 'X', url: 'https://x.com/aids97426477' },
+  { title: 'LinkedIn', url: 'https://www.linkedin.com/in/aidan-nguyen-tran-277a3a258/' },
+  { title: 'GitHub', url: 'https://github.com/Aidan1223f' },
+  { title: 'Instagram', url: 'https://www.instagram.com/ngyntrnn/' },
+  { title: 'Resume', url: RESUME },
+  { title: 'Email', url: `mailto:${EMAIL}` },
+];
+
+export const HOME_PAGE_COLOR = '#A2B2E5';
