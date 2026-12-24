@@ -321,7 +321,7 @@ export function Screen({
       title = 'About';
       body = (
         <div className="about">
-          <img src="/new/me.webp" alt="Aidan in a blue plaid shirt at night" draggable={false} />
+          <img src="/new/me.webp" alt="Aidan in a black hoodie on a balcony at sunset" draggable={false} />
           <ul>
             <li>20 y/o</li>
             <li>Dropped out of UCSD Data Science</li>
