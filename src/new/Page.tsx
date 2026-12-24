@@ -10,6 +10,7 @@ import { usePlayer } from './usePlayer';
 import type { MotionStyle } from 'framer-motion';
 import type { ScreenId } from './usePlayer';
 import { usePreview, useSong } from './useSong';
+import { warmImages } from './warm';
 
 /** Degrees of wheel travel per step. */
 const NOTCH = 24;
@@ -194,6 +195,10 @@ export default function Page() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  useEffect(() => {
+    warmImages();
+  }, []);
+
   // Scrolling over the player turns the wheel. Needs a non-passive listener.
   const body = useRef<HTMLDivElement>(null);
   const scrolled = useRef(0);
@@ -229,7 +234,7 @@ export default function Page() {
       <header className="intro">
         <h1>
           <img className="name name--dark" src="/new/3d-name-dark.webp" alt="Aidan Nguyen Tran" width={1300} height={491} />
-          <img className="name name--light" src="/new/3d-name-light.webp" alt="" width={1300} height={491} />
+          <img className="name name--light" src="/new/3d-name-light.webp" alt="" fetchPriority="low" width={1300} height={491} />
         </h1>
         <p>
           I’m in San Francisco/New York, marketing{' '}

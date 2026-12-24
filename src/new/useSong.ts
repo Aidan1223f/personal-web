@@ -51,9 +51,45 @@ async function fromDiscord(): Promise<Song | null> {
   };
 }
 
+declare global {
+  interface Window {
+    /** The request index.html makes before this script has loaded. */
+    firstSong?: Promise<Song | null>;
+  }
+}
+
+/** The longest the page waits for the song, and then for its cover, before showing up without them. */
+const SONG_WAIT = 1200;
+const COVER_WAIT = 300;
+const wait = (ms: number) => new Promise<undefined>((resolve) => setTimeout(resolve, ms));
+
+const remember = (song: Song) => {
+  try {
+    localStorage.setItem(STORE, JSON.stringify({ ...song, preview: undefined }));
+  } catch {
+    // Storage is blocked. Nothing to remember then.
+  }
+};
+
+let first: Song | null | undefined;
+let asking: Promise<Song | null> | undefined;
+
+/** Gets the song before anything is drawn, so the player shows up with it and never swaps. */
+export async function loadFirstSong() {
+  asking = (async () => (await window.firstSong) ?? (await fromDiscord().catch(() => null)))();
+  first = await Promise.race([asking, wait(SONG_WAIT)]);
+  if (!first) return;
+  remember(first);
+  if (!first.albumArt) return;
+  const cover = new Image();
+  cover.src = first.albumArt;
+  await Promise.race([cover.decode().catch(() => {}), wait(COVER_WAIT)]);
+}
+
 /** What Aidan is playing on Spotify, or the last thing played. */
 export function useSong() {
   const [song, setSong] = useState<Song>(() => {
+    if (first) return first;
     try {
       const saved = localStorage.getItem(STORE);
       return saved ? { ...JSON.parse(saved), isPlaying: false } : FALLBACK;
@@ -64,29 +100,31 @@ export function useSong() {
 
   useEffect(() => {
     let live = true;
-    const check = async () => {
+    const check = async (early?: Promise<Song | null>) => {
       // A tab nobody is looking at shouldn't use up the Spotify quota.
-      if (document.hidden) return;
+      if (document.hidden && !early) return;
       try {
-        const next = (await fromSpotify()) ?? (await fromDiscord());
+        const next = early ? await early : (await fromSpotify()) ?? (await fromDiscord());
         if (!live) return;
         if (!next) {
           setSong((prev) => (prev.isPlaying ? { ...prev, isPlaying: false } : prev));
           return;
         }
         setSong(next);
-        localStorage.setItem(STORE, JSON.stringify({ ...next, preview: undefined }));
+        remember(next);
       } catch {
         // Offline or blocked: keep showing the last song.
       }
     };
-    check();
-    const timer = setInterval(check, 30000);
-    document.addEventListener('visibilitychange', check);
+    // The page came up before the first answer did, so pick it up when it lands.
+    if (first === undefined) check(asking);
+    const again = () => void check();
+    const timer = setInterval(again, 30000);
+    document.addEventListener('visibilitychange', again);
     return () => {
       live = false;
       clearInterval(timer);
-      document.removeEventListener('visibilitychange', check);
+      document.removeEventListener('visibilitychange', again);
     };
   }, []);
 
