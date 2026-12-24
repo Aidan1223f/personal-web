@@ -311,6 +311,7 @@ h1 { margin-block: -14px 6px; }
 .slab--book .slab__front { box-shadow: inset 9px 0 8px -7px rgba(0, 0, 0, 0.5); }
 
 .slab--print { --w: calc(var(--s) * 1.15); --h: calc(var(--s) * 1.3); --d: 9px; --spine: #e4e5ea; }
+.slab--tall { --w: var(--s); --h: calc(var(--s) * 1.48); }
 .slab--print .slab__front { background: #fff; padding: 5% 5% 0; }
 .slab--print .slab__front > img { height: 82%; }
 .slab--print .slab__front p { padding: 4% 1%; font: 400 clamp(17px, 1.7vw, 26px)/1 var(--hand); color: #181615; white-space: nowrap; overflow: hidden; }
