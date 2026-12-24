@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <g fill="none" stroke="#000" stroke-width="5">
+    <path d="M38 336H295C355 336 375 273 432 273H568C625 273 645 336 705 336H962M99 722H903M139 785H861M200 848H800M292 911H707" stroke-width="4"/>
+    <rect x="739" y="400" width="176" height="83" rx="15"/>
+    <rect x="739" y="488" width="176" height="83" rx="15"/>
+    <rect x="739" y="576" width="176" height="83" rx="15"/>
+  </g>
+  <g fill="#000" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700">
+    <text x="104" y="546" font-size="60">CD-R</text>
+    <text x="762" y="460" font-size="50">700</text><text x="853" y="460" font-size="25">MB</text>
+    <text x="762" y="548" font-size="50">52x</text><text x="850" y="548" font-size="20">speed</text>
+    <text x="776" y="636" font-size="50">80</text><text x="842" y="636" font-size="25">min</text>
+  </g>
+</svg>

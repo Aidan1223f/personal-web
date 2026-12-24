@@ -40,8 +40,18 @@ function pick(entry: Entry, song: Song, spinning: boolean): ReactNode {
       return (
         <Slab
           kind="case"
-          front={song.albumArt && <img src={song.albumArt} alt="" />}
-          behind={<div className={spinning ? 'disc disc--spinning' : 'disc'}><i /></div>}
+          front={<>{song.albumArt && <img src={song.albumArt} alt="" />}<div className="case__lid" /></>}
+          behind={
+            <>
+              <div className="slab__shadow slab__shadow--near" />
+              <div className={spinning ? 'disc disc--spinning' : 'disc'}>
+                {[4, 3, 2, 1].map((n) => <div key={n} className="disc__edge" style={{ '--n': n } as CSSProperties} />)}
+                <div className="disc__face">
+                  <div className="disc__print"><i /></div>
+                </div>
+              </div>
+            </>
+          }
         />
       );
   }
