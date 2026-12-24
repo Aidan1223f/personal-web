@@ -6,9 +6,9 @@ import type { Entry } from './usePlayer';
 import type { Song } from './useSong';
 
 /** A box with real sides: a CD case, a book, or a photo print. */
-function Slab({ kind, spine, front, behind }: { kind: 'case' | 'book' | 'print'; spine?: string; front: ReactNode; behind?: ReactNode }) {
+function Slab({ kind, tall, spine, front, behind }: { kind: 'case' | 'book' | 'print'; tall?: boolean; spine?: string; front: ReactNode; behind?: ReactNode }) {
   return (
-    <div className={`slab slab--${kind}`} style={spine ? ({ '--spine': spine } as CSSProperties) : undefined}>
+    <div className={`slab slab--${kind}${tall ? ' slab--tall' : ''}`} style={spine ? ({ '--spine': spine } as CSSProperties) : undefined}>
       <div className="slab__shadow" />
       {behind}
       <div className="slab__side" />
@@ -31,7 +31,7 @@ function pick(entry: Entry, song: Song, spinning: boolean): ReactNode {
       return <Slab kind="print" front={<><img src={photo.src} alt="" /><p>{photo.place.toLowerCase()}</p></>} />;
     }
     case 'about':
-      return <Slab kind="print" front={<><img src="/new/me.webp" alt="" /><p>hi, it’s me</p></>} />;
+      return <Slab kind="print" tall front={<><img src="/new/me.webp" alt="" /><p>hi, it’s me</p></>} />;
     case 'reading': {
       const book = BOOKS[entry.index];
       return <Slab kind="book" spine={book.spine} front={<img src={book.src} alt="" />} />;
