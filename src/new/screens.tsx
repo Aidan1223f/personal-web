@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { ALBUMS, BOOKS, ESSAYS, LINKS, PHOTOS } from './content';
 import type { Album } from './content';
@@ -39,7 +39,7 @@ function List({
   index,
   onPick,
 }: {
-  items: { title: string; detail?: string; arrow?: boolean }[];
+  items: { title: string; detail?: string; arrow?: boolean; icons?: { src: string; name: string }[] }[];
   index: number;
   onPick: (i: number) => void;
 }) {
@@ -66,7 +66,15 @@ function List({
             aria-current={i === index}
             onClick={() => onPick(i)}
           >
-            <span>{item.title}</span>
+            <span>
+              {item.title}
+              {item.icons?.map((icon, n) => (
+                <Fragment key={icon.name}>
+                  {n > 0 ? ' + ' : ' '}
+                  <img className="row__icon" src={icon.src} alt={icon.name} draggable={false} />
+                </Fragment>
+              ))}
+            </span>
             {item.detail && <small>{item.detail}</small>}
             {item.arrow && <i className="row__arrow" aria-hidden="true" />}
           </button>
@@ -268,7 +276,7 @@ export function Screen({
           </div>
           <List
             items={[
-              ...album.tracks.map((t) => ({ title: t })),
+              ...album.tracks.map((t) => (typeof t === 'string' ? { title: t } : t)),
               ...(album.url ? [{ title: `Visit ${album.name}`, arrow: true }] : []),
             ]}
             index={index}
@@ -313,9 +321,17 @@ export function Screen({
       title = 'About';
       body = (
         <div className="about">
-          <img src="/new/me.webp" alt="Aidan in front of the Golden Gate Bridge" draggable={false} />
-          <p>I live in San Francisco and I’m on leave from UCSD. I work on growth, and I hope to retire my parents.</p>
-          <p>I care about men’s mental health and the environment, and I’m usually outside.</p>
+          <img src="/new/me.webp" alt="Aidan in a blue plaid shirt at night" draggable={false} />
+          <ul>
+            <li>20 y/o</li>
+            <li>Dropped out of UCSD Data Science</li>
+            <li>SoCal → SF → NYC</li>
+            <li>Fell in love with marketing/growth</li>
+            <li>Love camping and spending time with family</li>
+            <li>
+              Building <a href="https://maggie-two.vercel.app/?tennis" target="_blank" rel="noopener noreferrer">a game</a> with my gf
+            </li>
+          </ul>
         </div>
       );
       break;
