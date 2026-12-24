@@ -79,7 +79,9 @@ export function usePlayer() {
       case 'album': {
         const album = ALBUMS[top.album ?? 0];
         setIndex(index);
-        if (album.url && index === album.tracks.length) open(album.url);
+        const track = album.tracks[index];
+        const url = index === album.tracks.length ? album.url : typeof track === 'object' ? track.url : undefined;
+        if (url) open(url);
         break;
       }
       case 'photos':

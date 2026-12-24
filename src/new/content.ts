@@ -1,7 +1,7 @@
 // All the words and pictures on the site. Edit here; the player follows.
 
-/** A line on an album. Icons sit after the words, joined by a plus. */
-export type Track = string | { title: string; icons: { src: string; name: string }[] };
+/** A line on an album. Icons sit after the words, joined by a plus. With a url, picking it opens the link. */
+export type Track = string | { title: string; icons?: { src: string; name: string }[]; url?: string };
 
 export interface Album {
   id: string;
@@ -24,7 +24,11 @@ export const ALBUMS: Album[] = [
     name: 'Launchpoint',
     role: 'Where I work now',
     year: 'Now',
-    tracks: ['Brands post deals', 'Creators make short videos', 'Creators get paid'],
+    tracks: [
+      'Leading socials + growth marketing',
+      '$2.85M in pipeline generated in <2 months',
+      { title: '$45M Series A', url: 'https://x.com/Tristanrhee3/status/2133230697686978860' },
+    ],
     url: 'https://launchpointhq.com',
     art: '/new/crystal-dark.webp',
     page: '#4545FF',
