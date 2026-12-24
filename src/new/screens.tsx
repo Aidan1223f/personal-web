@@ -276,7 +276,7 @@ export function Screen({
           </div>
           <List
             items={[
-              ...album.tracks.map((t) => (typeof t === 'string' ? { title: t } : t)),
+              ...album.tracks.map((t) => (typeof t === 'string' ? { title: t } : { ...t, arrow: !!t.url })),
               ...(album.url ? [{ title: `Visit ${album.name}`, arrow: true }] : []),
             ]}
             index={index}
