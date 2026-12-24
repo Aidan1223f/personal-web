@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { MotionValue } from 'framer-motion';
 import { EMAIL } from './content';
 import { strike } from './metal';
+import { settled } from './warm';
 
 const WIDTH = 984;
 const HEIGHT = 1662;
@@ -26,8 +27,12 @@ export function CoinBack({ rotateX, rotateY, page }: { rotateX: MotionValue<numb
     let stop = () => {};
     let live = true;
     const relief = new Image();
-    relief.src = '/new/coin-relief.webp';
-    relief.decode().then(() => {
+    // The front shows first, so the big relief map waits its turn. The still picture covers until then.
+    settled().then(() => {
+      if (!live) return;
+      relief.src = '/new/coin-relief.webp';
+      return relief.decode();
+    }).then(() => {
       const paint = live && strike(el, relief);
       if (!paint) return;
       const draw = () => {
@@ -68,6 +73,7 @@ export function CoinBack({ rotateX, rotateY, page }: { rotateX: MotionValue<numb
         src="/new/coin-still.webp"
         alt="Struck metal back, in raised lettering: Building Cool Sh*t with Friends."
         draggable={false}
+        fetchPriority="low"
       />
       <canvas ref={canvas} className="coin" width={WIDTH} height={HEIGHT} aria-hidden="true" style={{ opacity: lit ? 1 : 0 }} />
       <a className="coin__email" href={`mailto:${EMAIL}`} aria-label={`Email ${EMAIL}`} />

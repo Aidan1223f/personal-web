@@ -7,7 +7,25 @@
   <link rel="apple-touch-icon" href="/new/icon-touch.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Aidan Nguyen Tran. San Francisco. Growth, videos, and a lot of time outside." />
-  <link rel="preload" href="/new/advercase.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- What the first screen shows, so it doesn't wait for the script to ask. The CD is only there on wide screens (see player.css). -->
+  <link rel="preload" href="/new/3d-name-dark.webp" as="image" type="image/webp" fetchpriority="low" />
+  <link rel="preload" href="/new/dmsans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/new/case.webp" as="image" type="image/webp" fetchpriority="low" media="(min-width: 1080.02px) and (min-aspect-ratio: 1001/1000)" />
+  <link rel="preload" href="/new/disc.webp" as="image" type="image/webp" fetchpriority="low" media="(min-width: 1080.02px) and (min-aspect-ratio: 1001/1000)" />
+  <link rel="preload" href="/new/disc-foil.webp" as="image" type="image/webp" fetchpriority="low" media="(min-width: 1080.02px) and (min-aspect-ratio: 1001/1000)" />
+  <link rel="preconnect" href="https://i.scdn.co" />
+  <!-- Asks what's playing while the script is still downloading. useSong.ts picks up the answer. -->
+  <script>
+    window.firstSong = fetch('/api/spotify')
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (song) {
+        if (song && song.albumArt) new Image().src = song.albumArt;
+        return song;
+      })
+      .catch(function () { return null; });
+  </script>
+  <!-- The page color, so it isn't white before the player arrives. Same as HOME_PAGE_COLOR in content.ts. -->
+  <style>html { background: #A2B2E5; }</style>
   <title>Aidan Nguyen Tran</title>
 </head>
 
