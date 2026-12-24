@@ -291,18 +291,34 @@ h1 { margin-block: -14px 6px; }
 .slab__bottom { left: 0; bottom: 0; width: 100%; height: var(--d); transform-origin: 50% 100%; transform: translateZ(calc(var(--d) / -2)) rotateX(-90deg); }
 .slab__shadow { inset: 6% 0 -6%; background: rgba(16, 18, 40, 0.38); filter: blur(26px); transform: translate3d(24px, 30px, -70px); }
 
-.slab--case { --w: var(--s); --h: var(--s); --d: 14px; --spine: #202127; }
-.slab--case .slab__front { background: #202127; padding-left: 14px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35); }
-.slab--case .slab__front::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255, 255, 255, 0.34) 0 20%, rgba(255, 255, 255, 0.04) 20.4% 58%, rgba(255, 255, 255, 0.18) 58.4% 66%, transparent 66.4%); }
-.slab--case .slab__side, .slab--case .slab__top, .slab--case .slab__bottom { background: linear-gradient(90deg, #dfe3ea, #8c919c); }
-.disc { width: 94%; height: 94%; top: 3%; left: 36%; border-radius: 50%; transform: translateZ(-1px); }
-.disc i {
-  position: absolute; inset: 0; border-radius: 50%;
-  background: conic-gradient(from 20deg, #eef0f4, #b9c4e8, #f6d8ef, #eef0f4, #a9b0bd, #d8f3e0, #fdf3c4, #eef0f4, #a4acbb, #eef0f4);
-  -webkit-mask: radial-gradient(circle, transparent 7.5%, #000 8%); mask: radial-gradient(circle, transparent 7.5%, #000 8%);
+/* The plastic and the disc are rendered by scripts/cd/render.py. */
+.slab--case { --w: calc(var(--s) * 1.16); --h: var(--w); --d: calc(var(--s) * 0.075); --spine: linear-gradient(90deg, #08090b, #2c2f36 12%, #15171b 20% 78%, #3d4149 88%, #0c0d10); left: -11%; }
+.slab--case .slab__front { border-radius: calc(var(--s) * 0.012); }
+.slab--case .slab__front > img { position: absolute; right: 0; top: 0; width: 94.4%; height: 100%; }
+.case__lid { position: absolute; inset: 0; background: url('/new/case.webp') center / 100% 100%; }
+/* Edge on: clear base, the slot the disc slides out of, then the clear lid. */
+.slab--case .slab__side { background: linear-gradient(90deg, #f4f7fa, #9aa3ae 7%, #c9d0d8 22%, #5a616b 36%, #14161a 41% 60%, #747c87 65%, #dbe1e7 80%, #8f98a3 93%, #fff); }
+.slab--case .slab__top { background: linear-gradient(#fff, #aab2bc 9%, #dfe4ea 26%, #3a3e46 38% 60%, #c3cad2 68%, #eef1f4 88%, #fff); }
+.slab--case .slab__bottom { background: linear-gradient(#a7afb9, #59606a 10%, #868e99 28%, #17191d 38% 60%, #6b727d 68%, #a3abb5 90%, #d5dae0); }
+.slab--case .slab__shadow { inset: 9% -14% -9% 2%; background: rgba(14, 16, 44, 0.42); filter: blur(34px); transform: translate3d(30px, 40px, -90px); }
+.slab--case .slab__shadow--near { inset: 5% -24% -3% 4%; border-radius: 6% 45% 45% 6%; background: rgba(10, 12, 34, 0.5); filter: blur(11px); transform: translate3d(10px, 14px, -30px); }
+
+/* Pulled out just far enough to show the edge of the middle. */
+.disc { width: 94%; height: 94%; top: 3%; left: 40%; transform-style: preserve-3d; }
+.disc > * { position: absolute; inset: 0; border-radius: 50%; }
+.disc__edge {
+  transform: translateZ(calc(var(--n) * -1.3px));
+  background: conic-gradient(from 20deg, #e9eff2, #6d767e 60deg, #b9c3c9 95deg, #4d555d 150deg, #8d969d 200deg, #434a51 260deg, #dfe6ea 330deg, #e9eff2);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 12.8%, #000 13.2% 16%, transparent 16.4% 96%, #000 96.4%); mask: radial-gradient(circle closest-side, transparent 12.8%, #000 13.2% 16%, transparent 16.4% 96%, #000 96.4%);
 }
-.disc i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 17%, rgba(120, 125, 140, 0.5) 17.6% 18.4%, transparent 18.8% 97%, rgba(110, 115, 130, 0.5)); }
-.disc--spinning i { animation: spin 2.4s linear infinite; }
+.disc__face { background: url('/new/disc.webp') center / 100% 100%; }
+/* The case throws its shadow across the disc. */
+.disc__face::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(92deg, rgba(8, 10, 24, 0.75) 62%, rgba(8, 10, 24, 0.32) 67%, rgba(8, 10, 24, 0.09) 75%, transparent 84%); -webkit-mask: radial-gradient(circle closest-side, transparent 12.8%, #000 13.2%); mask: radial-gradient(circle closest-side, transparent 12.8%, #000 13.2%); }
+/* The print is bare mirror. It turns with the disc; the light in it holds still. */
+.disc__print { position: absolute; inset: 0; -webkit-mask: url('/new/disc-print.svg') center / 100% 100%; mask: url('/new/disc-print.svg') center / 100% 100%; }
+.disc__print i { position: absolute; inset: 0; background: url('/new/disc-foil.webp') center / 100% 100%; }
+.disc--spinning .disc__print { animation: spin 2.4s linear infinite; }
+.disc--spinning .disc__print i { animation: spin 2.4s linear infinite reverse; }
 @keyframes spin { to { transform: rotate(1turn); } }
 
 .slab--book { --w: calc(var(--s) * 0.92); --h: calc(var(--s) * 1.38); --d: 38px; }
