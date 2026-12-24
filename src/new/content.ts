@@ -1,12 +1,15 @@
 // All the words and pictures on the site. Edit here; the player follows.
 
+/** A line on an album. Icons sit after the words, joined by a plus. */
+export type Track = string | { title: string; icons: { src: string; name: string }[] };
+
 export interface Album {
   id: string;
   name: string;
   role: string;
   year: string;
   /** What happened there, listed like songs. */
-  tracks: string[];
+  tracks: Track[];
   url?: string;
   art: string;
   /** Page color while this album is up, and the cover's own color. */
@@ -33,7 +36,19 @@ export const ALBUMS: Album[] = [
     name: 'Gallium',
     role: 'Growth lead',
     year: '2026',
-    tracks: ['First growth hire', '$200K in pipeline', '700K impressions', 'SEO, GEO, and Twitter products', '$4M pre-seed raised'],
+    tracks: [
+      'First growth hire',
+      '0 → $1M ARR',
+      {
+        title: '300M+ impressions on',
+        icons: [
+          { src: '/new/linkedin.svg', name: 'LinkedIn' },
+          { src: '/new/x.svg', name: 'X' },
+        ],
+      },
+      'Built SEO, GEO, and Twitter ghostwriter products',
+      '$4M pre-seed raised',
+    ],
     url: 'https://gallium.ai',
     art: '/new/3d-gallium.webp',
     page: '#FAF9F5',
@@ -42,9 +57,13 @@ export const ALBUMS: Album[] = [
   {
     id: 'stealth',
     name: 'Stealth',
-    role: 'Founder',
+    role: 'AI-native solo agency',
     year: '',
-    tracks: ['700K impressions', 'Two YC companies', 'Crowd Reply', 'Adobe'],
+    tracks: [
+      'LinkedIn content for B2B SaaS that drives revenue',
+      'Clients backed by a16z, YC, SPC',
+      '7 figures in revenue generated for startups',
+    ],
     art: '/new/3d-stealth.webp',
     page: '#232227',
     cover: '#000000',
@@ -71,16 +90,6 @@ export const ALBUMS: Album[] = [
     art: '/new/3d-lockd.webp',
     page: '#E2A9F0',
     cover: '#B1FF81',
-  },
-  {
-    id: 'cluely',
-    name: 'Cluely',
-    role: 'Growth intern',
-    year: '2025',
-    tracks: ['Made funny videos', 'Got a lot of views', 'Learned the attention economy'],
-    art: '/new/3d-cluely.webp',
-    page: '#FFFBC6',
-    cover: '#FB6D26',
   },
 ];
 

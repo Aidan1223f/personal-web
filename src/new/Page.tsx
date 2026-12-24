@@ -232,9 +232,8 @@ export default function Page() {
           <img className="name name--light" src="/new/3d-name-light.webp" alt="" width={1300} height={491} />
         </h1>
         <p>
-          I’m in San Francisco, working at{' '}
-          <a href="https://launchpointhq.com" target="_blank" rel="noopener noreferrer">Launchpoint</a>. I’ve started
-          a few companies and made videos a lot of people watched.
+          I’m in San Francisco/New York, marketing{' '}
+          <a href="https://launchpointhq.com" target="_blank" rel="noopener noreferrer">Launchpoint</a>.
         </p>
       </header>
 
