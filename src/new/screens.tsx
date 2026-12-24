@@ -5,6 +5,7 @@ import type { Album } from './content';
 import type { Preview, Song } from './useSong';
 import type { Entry, ScreenId } from './usePlayer';
 import { MENU } from './usePlayer';
+import { Wave } from './Wave';
 
 export function Cover({ album }: { album: Album }) {
   return (
@@ -151,7 +152,7 @@ function NowPlaying({ song, preview, adjusting }: { song: Song; preview: Preview
     right = `-${clock(total - at)}`;
   }
 
-  let status = song.isPlaying ? 'I’m listening to this right now' : 'Last thing I played';
+  let status = song.isPlaying || preview.playingUrl ? '' : 'Last thing I played';
   if (preview.state === 'loading') status = 'Finding the song…';
   if (preview.state === 'missing') status = 'No preview for this one';
 
@@ -162,7 +163,7 @@ function NowPlaying({ song, preview, adjusting }: { song: Song; preview: Preview
         <div className="now__words">
           <strong>{song.song}</strong>
           <span>{song.artist.split(/;\s*/).join(', ').replaceAll('-', '\u2011')}</span>
-          <em>{status}</em>
+          {status ? <em>{status}</em> : <Wave song={song} preview={preview} />}
         </div>
       </div>
       <div className="now__bar">

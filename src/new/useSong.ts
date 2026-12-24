@@ -96,7 +96,7 @@ export function useSong() {
 const plain = (text: string) => text.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]/gu, '');
 
 /** Looks on iTunes, for when the song didn't come with a preview. */
-async function findPreview(song: Song): Promise<string | undefined> {
+export async function findPreview(song: Song): Promise<string | undefined> {
   const artist = song.artist.split(/[;,]/)[0].trim();
   const term = encodeURIComponent(`${song.song} ${artist}`);
   const res = await fetch(`https://itunes.apple.com/search?term=${term}&entity=song&limit=8`);
@@ -117,6 +117,8 @@ export function usePreview(song: Song) {
   const [state, setState] = useState<'idle' | 'loading' | 'playing' | 'missing'>('idle');
   const [progress, setProgress] = useState(0);
   const [volume, setVolume] = useState(0.6);
+  /** The clip coming out of the speakers, if one is. */
+  const [playingUrl, setPlayingUrl] = useState('');
 
   useEffect(() => {
     const el = new Audio();
@@ -124,10 +126,17 @@ export function usePreview(song: Song) {
     el.ontimeupdate = () => setProgress(el.duration ? el.currentTime / el.duration : 0);
     el.onended = () => {
       setState('idle');
+      setPlayingUrl('');
       setProgress(0);
     };
-    el.onpause = () => setState('idle');
-    el.onplaying = () => setState('playing');
+    el.onpause = () => {
+      setState('idle');
+      setPlayingUrl('');
+    };
+    el.onplaying = () => {
+      setState('playing');
+      setPlayingUrl(el.src);
+    };
     return () => {
       el.onpause = null;
       el.pause();
@@ -176,8 +185,10 @@ export function usePreview(song: Song) {
     }
   }, [song, state, key]);
 
+  const playedSeconds = useCallback(() => audio.current?.currentTime ?? 0, []);
+
   // A new song gets a fresh start.
-  return { state: state === 'missing' && missingFor !== key ? 'idle' : state, progress, volume, setVolume, toggle };
+  return { state: state === 'missing' && missingFor !== key ? 'idle' : state, progress, volume, setVolume, toggle, playingUrl, playedSeconds };
 }
 
 export type Preview = ReturnType<typeof usePreview>;

@@ -213,6 +213,9 @@ h1 { margin-block: -14px 6px; }
 .now__words strong { font-size: 1.12em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 .now__words span { font-weight: 400; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .now__words em { font-style: normal; font-weight: 400; font-size: 0.8em; color: #55585e; margin-top: 0.4em; }
+/* The sound wave. Wave.tsx sets how tall each bar stands. */
+.now__words .wave { display: flex; align-items: center; gap: 0.16em; height: 2em; margin-top: 0.3em; overflow: visible; }
+.wave i { width: 0.28em; height: 100%; border-radius: 0.14em; background: linear-gradient(#8fc6f0, #2b77cf); }
 .now__bar { height: 1.4em; display: flex; align-items: center; gap: 0.6em; font-size: 0.8em; font-variant-numeric: tabular-nums; }
 .now__bar p { width: 100%; text-align: center; font-weight: 400; color: #55585e; }
 .bar { flex: 1; height: 0.85em; border: 1px solid #9a9da3; background: linear-gradient(#d6d8dc, #fff); }
@@ -221,10 +224,10 @@ h1 { margin-block: -14px 6px; }
 .flow { height: 100%; background: linear-gradient(#fff 55%, #dfe1e6); text-align: center; overflow: hidden; }
 .flow__stage { position: relative; height: 10.6em; perspective: 26em; }
 .flow__cover {
-  --size: 8.6em;
+  --size: 9.4em;
   position: absolute;
   left: 50%;
-  top: 0.9em;
+  top: 0.55em;
   width: var(--size);
   height: var(--size);
   margin-left: calc(var(--size) / -2);
@@ -259,7 +262,7 @@ h1 { margin-block: -14px 6px; }
 .cover b { position: absolute; left: 0.32em; top: 0.22em; font: 700 1.3em/1.08 var(--headline); }
 .cover img { position: absolute; display: block; }
 .cover--launchpoint { color: #fff; }
-.cover--launchpoint img { width: 104%; left: 6%; top: 16%; }
+.cover--launchpoint img { width: 98%; left: 1%; top: 7%; }
 .cover--gallium img { width: 96%; left: 18%; top: 20%; }
 .cover--stealth { color: #b0b2bf; }
 .cover--stealth img { width: 92%; left: 14%; top: 18%; }
@@ -317,17 +320,15 @@ h1 { margin-block: -14px 6px; }
 
 @media (max-width: 1080px), (max-aspect-ratio: 1/1) {
   .page { --u: min(calc(84vw / 504), calc((100svh - 60px) / 843), 1px); display: flex; flex-direction: column; padding: 24px var(--gutter) 32px; }
-  .intro, .links { position: static; width: auto; }
-  .intro { display: contents; }
+  .intro { position: static; width: auto; }
   h1 { margin-bottom: 0; }
   .name { --name: min(96vw, 520px); }
-  .intro p { order: 3; max-width: none; }
+  .intro p { margin-top: 10px; max-width: none; }
   .stage { order: 2; }
-  .links { order: 4; }
   .flip { order: 2; margin-top: -40px; margin-bottom: 18px; }
   .companion { display: none; }
-  .links { flex-wrap: wrap; gap: 2px 20px; margin-top: 14px; }
-  .links a, .links button { padding-block: 9px; }
+  /* Everything here is in the player's own menu. */
+  .links { display: none; }
   .stage { min-height: 0; padding: 20px 0 56px; position: relative; }
   .flip { position: static; align-self: center; }
   .hint { display: none; }

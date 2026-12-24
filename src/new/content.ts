@@ -1,4 +1,4 @@
-// All the words and pictures on /new/. Edit here; the player follows.
+// All the words and pictures on the site. Edit here; the player follows.
 
 export interface Album {
   id: string;
