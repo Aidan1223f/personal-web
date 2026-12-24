@@ -66,7 +66,15 @@ const arc=(c,s,r,mid,flip,size,gap)=>{c.font=`${size}px Adv`;c.textAlign='center
 if(COIN)letters(c=>{arc(c,'AIDAN NGUYEN TRAN',310,-Math.PI/2,false,58,8);arc(c,'SAN FRANCISCO',350,Math.PI/2,true,54,8);
  for(const t of [.10,Math.PI-.10]){const X=cx+330*Math.cos(t),Y=cy+330*Math.sin(t);c.beginPath();for(let k=0;k<10;k++){const r=k%2?6.5:16,a=k*Math.PI/5+t;c.lineTo(X+r*Math.cos(a),Y+r*Math.sin(a))}c.fill()}},8,10);
 if(COIN)letters(c=>{c.font='108px Adv';c.textAlign='center';c.fillText('usually outside',492,1110)},10,11);
-else letters(c=>{c.font='168px Adv';c.textAlign='center';[['Building',690],['Cool Shit',880],['with Friends',1070]].forEach(([t,y])=>c.fillText(t,492,y,800))},14,15);
+else letters(c=>{c.font='168px Adv';c.textAlign='center';[['Building',690],['with Friends',1070]].forEach(([t,y])=>c.fillText(t,492,y,800));
+ // The font's asterisk is small, thin and high, so draw one that sits like a letter: arms that
+ // flare to the weight of a stem, top level with the h's arch, even gaps to the h and t by eye.
+ const y=880,r=45,half=r*Math.sin(Math.PI*.4)+4,before=-1,after=4;c.textAlign='left';
+ const a=c.measureText('Cool Sh').width,t=c.measureText('t').width;
+ let x=492-(a+before+2*half+after+t)/2;c.fillText('Cool Sh',x,y);x+=a+before+half;
+ for(let k=0;k<5;k++){c.save();c.translate(x,y-112+r);c.rotate(k*Math.PI*.4);c.beginPath();c.moveTo(-3.5,3);
+  c.bezierCurveTo(-4.5,-r*.4,-12.5,-r*.55,-12.5,-r+12);c.arc(0,-r+12.5,12.5,Math.PI,0);c.bezierCurveTo(12.5,-r*.55,4.5,-r*.4,3.5,3);c.fill();c.restore()}
+ c.fillText('t',x+half+after,y)},14,15);
 if(!COIN)letters(c=>{c.font='46px DM';c.textAlign='center';c.lineWidth=2;c.fillText('aidan.nt76@gmail.com',492,1500);c.strokeText('aidan.nt76@gmail.com',492,1500)},4,6);
 if(COIN){letters(c=>{c.font='41px DM';c.textAlign='center';c.lineWidth=1.8;for(const [s,y] of [...(COIN?[]:[['Made in San Francisco,',966],['usually outside.',1022]]),['On leave from UCSD.',COIN?1206:1110],['Hoping to retire my parents.',COIN?1262:1166],['aidan.nt76@gmail.com',1356]]){c.fillText(s,492,y);c.strokeText(s,492,y)}},3.6,5.5);
 letters(c=>c.drawImage(logo,492-215,1494,430,62),6,7.5);}

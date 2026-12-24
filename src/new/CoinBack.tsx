@@ -66,7 +66,7 @@ export function CoinBack({ rotateX, rotateY, page }: { rotateX: MotionValue<numb
       <img
         className="coin"
         src="/new/coin-still.webp"
-        alt="Struck metal back, in raised lettering: Building Cool Shit with Friends."
+        alt="Struck metal back, in raised lettering: Building Cool Sh*t with Friends."
         draggable={false}
       />
       <canvas ref={canvas} className="coin" width={WIDTH} height={HEIGHT} aria-hidden="true" style={{ opacity: lit ? 1 : 0 }} />

@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import { ALBUMS, BOOKS, ESSAYS, LINKS, PHOTOS } from './content';
+import { ALBUMS, BOOKS, ESSAYS, GAME, LINKS, PHOTOS } from './content';
 import type { Album } from './content';
 import type { Preview, Song } from './useSong';
 import type { Entry, ScreenId } from './usePlayer';
@@ -329,7 +329,7 @@ export function Screen({
             <li>Fell in love with marketing/growth</li>
             <li>Love camping and spending time with family</li>
             <li>
-              Building <a href="https://maggie-two.vercel.app/?tennis" target="_blank" rel="noopener noreferrer">a game</a> with my gf
+              Building <a href={GAME} target="_blank" rel="noopener noreferrer">a game</a> with my gf
             </li>
           </ul>
         </div>

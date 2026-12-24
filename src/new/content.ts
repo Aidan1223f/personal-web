@@ -123,6 +123,7 @@ export const ESSAYS = [
 ];
 
 export const EMAIL = 'aidan.nt76@gmail.com';
+export const GAME = 'https://merptopia.vercel.app';
 export const RESUME = '/assets/AidanNguyen_Tran_Resume (2).pdf';
 
 export const LINKS = [
