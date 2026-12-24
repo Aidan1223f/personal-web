@@ -81,8 +81,8 @@ export const ALBUMS: Album[] = [
     tracks: ['Matching engineers with startups', '2M+ impressions', '6K users', 'Two YC companies'],
     url: 'http://joinhermes.co/',
     art: '/new/3d-hermes.webp',
-    page: '#ACE3FF',
-    cover: '#FED702',
+    page: '#FFC2D9',
+    cover: '#5A0F2B',
   },
   {
     id: 'lockd',
@@ -92,8 +92,9 @@ export const ALBUMS: Album[] = [
     tracks: ['Kalshi for friend groups', '100+ users'],
     url: 'https://getlockd.app/',
     art: '/new/3d-lockd.webp',
-    page: '#E2A9F0',
-    cover: '#B1FF81',
+    page: '#5B2BD9',
+    cover: '#1B1530',
+    dark: true,
   },
 ];
 
