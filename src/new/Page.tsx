@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
 import { animate, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
-import { ALBUMS, EMAIL, HOME_PAGE_COLOR, RESUME } from './content';
+import { ALBUMS, GAME, HOME_PAGE_COLOR } from './content';
 import { CoinBack } from './CoinBack';
 import { Companion } from './Companion';
 import { Screen } from './screens';
@@ -241,8 +241,8 @@ export default function Page() {
         {NAV.map((item) => (
           <button key={item.screen} type="button" onClick={() => goTo(item.screen)}>{item.label}</button>
         ))}
-        <a href={RESUME} target="_blank" rel="noopener noreferrer">Resume</a>
-        <a href={`mailto:${EMAIL}`}>Email</a>
+        <a href={GAME} target="_blank" rel="noopener noreferrer">Game</a>
+        <button type="button" onClick={() => goTo('links')}>Links</button>
       </nav>
 
       <main className="stage">
